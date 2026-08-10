@@ -4,7 +4,9 @@ class Spotify {
   constructor(sonosNetwork) {
     this.sonosNetwork = sonosNetwork;
     this.authScopes = ['user-read-private', 'user-library-read', 'playlist-read-private', 'streaming'];
-    const port = process.env.NODE_ENV === 'production' ? process.env.PORT : process.env.CLIENT_PORT;
+    const port = process.env.NODE_ENV === 'production'
+      ? process.env.PORT
+      : process.env.CLIENT_PORT || 5050;
     this.credentials = {
       clientId: 'd8058916213248f4b40bc0cc6d69ae46',
       clientSecret: '2836db0cbfcc44e58de8c67265730a35',

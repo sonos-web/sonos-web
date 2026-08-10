@@ -5,7 +5,9 @@ class Soundcloud {
   constructor(sonosNetwork) {
     this.apiUrl = 'https://api-v2.soundcloud.com';
     this.sonosNetwork = sonosNetwork;
-    const port = process.env.NODE_ENV === 'production' ? process.env.PORT : process.env.CLIENT_PORT;
+    const port = process.env.NODE_ENV === 'production'
+      ? process.env.PORT
+      : process.env.CLIENT_PORT || 5050;
     this.credentials = {
       client_secret: process.env.SOUNDCLOUD_CLIENT_SECRET,
       client_id: process.env.SOUNDCLOUD_CLIENT_ID,
