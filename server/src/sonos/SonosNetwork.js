@@ -47,7 +47,7 @@ class SonosNetwork {
   _init() {
     this.initializing = true;
     this._discover(this.timeout).then((devices) => {
-      if (!this.musicLibrary) {
+      if (!this.musicLibrary && devices[0]) {
         this.musicLibrary = new MusicLibrary(devices[0]);
       }
       // Build the zone groups
