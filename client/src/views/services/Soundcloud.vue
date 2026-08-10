@@ -1,7 +1,21 @@
 <template>
   <v-container fluid pa-0 ma-0>
     <vue-headful title="Soundcloud - Sonos Web"></vue-headful>
-      <v-layout wrap>
+      <v-layout v-if="authorized===false" row wrap fill-height align-center justify-center>
+        <v-flex xs12>
+          <div class="display-1 font-weight-bold text-xs-center pb-1">
+            Authorize SoundCloud
+          </div>
+          <div class="subtitle-1 grey--text font-weight-medium text-xs-center pb-4">
+            Play your stream, liked tracks, and playlists from SoundCloud
+          </div>
+          <div class="text-xs-center">
+            <v-btn color="primary" rounded large @click="authorize">Connect SoundCloud Account
+            </v-btn>
+          </div>
+        </v-flex>
+      </v-layout>
+      <v-layout v-else-if="authorized" wrap>
         <v-tabs
         class="library-tabs pb-3"
         centered
@@ -16,10 +30,12 @@
 </template>
 
 <script>
+import soundcloudAuth from '@/mixins/soundcloudAuth';
 import SoundcloudAPI from '@/services/API/services/soundcloud';
 
 export default {
   name: 'Soundcloud',
+  mixins: [soundcloudAuth],
   data: () => ({
     tabs: [
       { title: 'Stream', link: '/soundcloud/stream' },

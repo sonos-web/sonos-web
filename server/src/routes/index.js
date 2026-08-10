@@ -1,6 +1,5 @@
 // Dependencies
 const serveStatic = require('serve-static');
-const history = require('connect-history-api-fallback');
 const router = require('express').Router();
 
 const Zones = require('./zones');
@@ -26,8 +25,6 @@ module.exports = function Routes(sonosNetwork) {
   if (process.env.NODE_ENV === 'production') {
     // In Production, all the client code will be in the 'dist' folder
     this.router.use(serveStatic(clientDir));
-    // Redirect any GET requests to our client's router
-    this.router.use(history({ index: clientIndex }));
   }
 
   // All router

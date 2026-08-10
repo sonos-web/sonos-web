@@ -8,6 +8,14 @@ module.exports = function SoundcloudRoutes(soundcloud) {
     res.send({ authURL: this.soundcloud.authorizeURL });
   });
 
+  this.router.get('/checkAuthorization', async (req, res) => {
+    if (this.soundcloud.accessToken) {
+      res.status(200).send();
+    } else {
+      res.status(401).send();
+    }
+  });
+
   this.router.post('/authorizeCode', async (req, res) => {
     try {
       const tokens = await this.soundcloud.authorizeCode(req.body.code);

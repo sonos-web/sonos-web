@@ -8,6 +8,9 @@ export default {
   authorize(code) {
     return axios.post('/authorizeCode', { code });
   },
+  checkAuthorization() {
+    return axios.get('/checkAuthorization');
+  },
   getStream(options) {
     return axios.get('/stream', { params: options });
   },
