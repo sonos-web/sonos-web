@@ -3,6 +3,8 @@ node_modules
 dist/
 
 # local env files
+# server/.env holds API credentials; copy server/.env.example to start.
+server/.env
 .env.local
 .env.*.local
 
