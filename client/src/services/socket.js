@@ -1,7 +1,9 @@
 import io from 'socket.io-client';
 import store from '../store';
 
-const socket = io(process.env.VUE_APP_SERVER);
+// Connect back to the origin that served the app, so the production build
+// works from any browser on the LAN, not just one running on the server host.
+const socket = io();
 
 socket.on('Discovering Sonos Devices', () => {
   store.commit('SET_DISCOVERING_SONOS', true);
